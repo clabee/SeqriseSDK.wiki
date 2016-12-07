@@ -29,7 +29,9 @@ Docker引擎(Docker Engine)提供了支持镜像(images)和容器(containers)的
 
 #### 第一步 编写Dockerfile
 你可你使用任意你喜欢的文本编辑器来编辑一个简短的Dockerfile。Dockerfile描述了如何把一个软件“烧制”成镜像，它告诉软件要在什么样的环境下运行，需要运行什么样的命令。
+
 1 打开命令行终端窗口
+
 2 输入`mkdir mydockerbuild`并按回车键，创建新目录
 ```
 $ mkdir mydockerbuild
@@ -43,12 +45,15 @@ $ cd mydockerbuild
 $ touch Dockerfile
 ```
 这时输入`ls`可以看到，当前目录下生成了Dockerfile
+
 5 使用文本编辑器打开Dockerfile，可以使用可视化文本编辑器[Atom](https://atom.io/)或[Sublime](https://www.sublimetext.com/)，也可以使用基于文本的编辑器[vi](http://ex-vi.sourceforge.net/)或[nano](https://www.nano-editor.org/)
+
 6 在Dockerfile中添加一行内容，内容如下
 ```
 FROM centos:latest
 ```
 上面的`FROM`关键字告诉Docker基于那个镜像制作你的镜像。我们使用centos这个受长期技术的linux发行版。你也可以根据自己的习惯，选择linux的其他发行版。
+
 7 安装`git`,`gcc`,`make`,`zlib-devel`等常用的工具或依赖包
 ```
 RUN yum install -y git gcc make zlib-devel
