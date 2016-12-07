@@ -115,3 +115,34 @@ CMD /opt/bwa
 定义ENTRYPOINT可以让用户无法通过命令`docker run -it --rm your_image bash`进入容器查看你的源代码，从而达到保护源代码的目的。
 
 把前文Dockerfile中的`CMD /opt/bwa`替换成`ENTRYPOINT ["/opt/bwa"]`即可
+
+### 其他制作Docker镜像的方法
+#### 基于容器制作docker镜像
+首先，使用`docker run -it baseimage /bin/bash`命令，进入baseimage的容器中，在容器里安装软件，然后退出。最后使用`docker commit`命令，基于容器制作镜像。
+
+下面仍旧以bwa为例，构建Docker镜像
+
+1 运行centos镜像，进入容器中
+```
+$ docker run -it centos /bin/bash
+```
+2 在容器中安装bwa及其所依赖的工具和包
+```
+# yum -y install git gcc make zlib-devel
+# git clone https://github.com/lh3/bwa.git
+# cd bwa
+# make
+# cp bwa /opt/
+# exit
+```
+3 把容器保存成镜像
+```
+### 找到刚才运行的容器的id，刚才运行的为 b8ab8c44c90d
+$ docker ps -a
+$ docker commit b8ab8c44c90d bwa
+```
+docker commit 有一个-c的选项，它的值是需要在Dockerfile中值行的命令。
+若你需要让你的镜像不能通过bash进入容器，则可以把上面的`docker commit`改成：
+```
+$ docker commit -c "ENTRYPOINT /opt/bwa"
+```
